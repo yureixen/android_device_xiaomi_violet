@@ -15,12 +15,16 @@ $(call inherit-product, device/xiaomi/violet/device.mk)
 
 # Inherit some common MistOS stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+include vendor/lineage-priv/keys/keys.mk
 MISTOS_MAINTAINER := YUREI
 USE_REALITY_ENGINE := true
 TARGET_DISABLE_MATLOG := true
 TARGET_OPTIMIZED_DEXOPT := true
 SURFACE_FLINGER_BOOST := true
 WITH_BCR := true
+
+# Inherit MiuiCamera
+$(call inherit-product-if-exists, vendor/MiuiCamera/config.mk)
 
 # Device identifier. This must come after all inclusions.
 PRODUCT_NAME := lineage_violet
